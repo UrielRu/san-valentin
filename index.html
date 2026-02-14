@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Novia ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- MISMO CSS QUE ANTES --- */
+        :root {
+            --primary-color: #e00fafcd; /* Pink 500 */
+            --primary-dark: #C2185B;  /* Pink 700 */
+            --bg-color: #63c9eb;      /* Pink 50 */
+            --card-bg: #f1c8d6;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden; /* Evita scroll horizontal por el confeti */
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            z-index: 10; /* Asegura que la tarjeta esté sobre el fondo */
+            position: relative;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        h1 {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        #poema-container {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #555;
+        }
+        .btn-material {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+            outline: none;
+        }
+        .btn-material:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .btn-material:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Para la mejor novia del mundo ❤️</h1>
+        <div id="poema-container">
+            Presiona el botón para descubrir por qué te amo 🥰...
+        </div>
+        <button class="btn-material" onclick="generarPoema()">
+            Ver Razón ❤️
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. CONFIGURACIÓN ---
+        
+        // 👇 Define aquí TU frase especial que detonará los corazones 👇
+        const fraseEspecial = "¡Eres lo mas bonito que me a pasado, recuerda que siempre te voy a amar ❤️!";
+
+        const poemas = [
+            "Eres mi primera sonrisa al despertar y mi último pensamiento al dormir.",
+            "En el código de mi vida, tú eres la variable más importante.",
+            "No necesito Google, porque en ti encontré todo lo que buscaba.",
+            "Por tus ojitos preciosos, que nunca me cansaré de ver.",
+            "Eres la persona con quien siempre quiero estar.",
+            "Siempre te lo digo, pero te quiero mucho, mucho.",
+            "Por que contigo siempre se me pasa el tiempo volando.",
+            "Por tu carita toda hermosa, que siempre quiero llenar de besos.",
+            "Por tu forma única de ser, que me vuelve loco.",
+            "Por que contigo puedo hablar de cualquier cosa, como la popo de paloma.",
+            "Por que siempre me haces reir.",
+            "Por el siemple hecho de ternerte a mi lado, soy muy feliz.",
+            "Por la marivillosa mujer que eres.",
+            fraseEspecial, // Asegúrate de que la frase especial esté en la lista
+             "Te quiero no solo por cómo eres, sino por cómo soy yo cuando estoy contigo."
+        ];
+
+        const container = document.getElementById('poema-container');
+
+        // --- Función para lanzar la lluvia de corazones ---
+        function lanzarCorazones() {
+            confetti({
+                particleCount: 150, // Cantidad de corazones
+                spread: 80,         // Qué tanto se expanden
+                origin: { y: 0.6 }, // Desde dónde salen (un poco más abajo del centro)
+                shapes: ['heart'],  // LA FORMA CLAVE
+                colors: ['#FF69B4', '#FF1493', '#E91E63', '#FF0000'], // Tonos rosa/rojo
+                ticks: 200          // Duración de la animación
+            });
+        }
+
+        // --- Función Principal Modificada ---
+        function generarPoema() {
+            container.style.opacity = 0;
+
+            setTimeout(() => {
+                const indiceAleatorio = Math.floor(Math.random() * poemas.length);
+                const fraseSeleccionada = poemas[indiceAleatorio];
+                
+                container.innerText = fraseSeleccionada;
+                
+                // 👇 AQUÍ ESTÁ LA MAGIA: Comprobamos si es la frase especial 👇
+                if (fraseSeleccionada === fraseEspecial) {
+                    lanzarCorazones();
+                }
+                
+                container.style.opacity = 1;
+                container.classList.remove('fade-in');
+                void container.offsetWidth;
+                container.classList.add('fade-in');
+                
+            }, 300);
+        }
+    </script>
+</body>
+</html>
